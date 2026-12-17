@@ -1,0 +1,154 @@
+.gstart {
+  padding: 36px 44% 36px 34px;
+  background: #e8f2fc url(berlin.svg) no-repeat bottom right/46% auto;
+  border-top: 4px solid var(--blue);
+  min-height: 256px;
+}
+.gstart h2 {
+  font-size: 34px;
+  margin: 12px 0;
+  color: var(--ink);
+}
+.gstart p {
+  max-width: 590px;
+  margin-bottom: 20px;
+}
+.gtop {
+  margin-bottom: 18px;
+}
+.gtop h1 {
+  margin: 0;
+}
+.score {
+  font-weight: bold;
+  color: var(--wine);
+}
+.tracks {
+  margin: 20px 0 0;
+  justify-content: flex-start;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 14px;
+}
+.pathDE {
+  display: grid;
+  gap: 10px;
+}
+.lessonDE {
+  display: grid;
+  grid-template-columns: 50px 1fr 24px;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  border: 1px solid #d9e0e9;
+  color: var(--ink);
+  font-size: 17px;
+  padding: 16px;
+}
+.lessonDE small {
+  display: block;
+  margin-top: 3px;
+  font-weight: 400;
+}
+.stone {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #eef4fa;
+  color: #104580;
+}
+.nextDE {
+  border-color: #4276b2;
+  background: #f7fbff;
+}
+.nextDE .stone {
+  background: var(--blue);
+  color: white;
+}
+.passed {
+  background: #d4f0dd;
+  color: #155f36;
+}
+.courseScreen {
+  max-width: 780px;
+  margin: auto;
+}
+.courseScreen > .cap {
+  margin: 24px 0 10px;
+}
+.phraseDE {
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line);
+}
+.phraseDE b {
+  font-size: 19px;
+}
+.hear {
+  display: flex;
+  gap: 6px;
+  margin: 8px 0;
+}
+.hear button {
+  padding: 9px 13px;
+}
+.wordLine {
+  min-height: 74px;
+  padding: 10px;
+  border-bottom: 2px solid #597ca6;
+  background: #f4f7fb;
+}
+.wordLine button {
+  background: white;
+  margin: 2px;
+  border: 1px solid #cad5e6;
+}
+.tilePool {
+  margin: 26px 0;
+}
+.deInput {
+  display: block;
+  padding: 13px;
+  margin: 10px 0;
+  width: 100%;
+  border: 1px solid #698ab0;
+  font: inherit;
+}
+.rightChoice:disabled {
+  background: #d2f2d7;
+  opacity: 1;
+}
+.wrongChoice:disabled {
+  background: #ffe0cc;
+  opacity: 1;
+}
+.courseScreen .answer h3 {
+  margin-top: 10px;
+}
+.germanPage .quickLesson {
+  padding: 17px;
+}
+.germanPage .task {
+  flex-wrap: wrap;
+}
+@media (max-width: 750px) {
+  .gstart {
+    padding: 20px 20px 155px;
+    background-size: 290px auto;
+  }
+  .gstart h2 {
+    font-size: 28px;
+  }
+  .tracks {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2px;
+  }
+  .tracks button {
+    font-size: 14px;
+    padding: 8px;
+  }
+  .lessonDE {
+    font-size: 16px;
+  }
+}

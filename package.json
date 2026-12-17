@@ -1,0 +1,12 @@
+{
+  "name": "dmat-study-desk",
+  "version": "5.0.0",
+  "private": true,
+  "scripts": {
+    "test": "node tests/verify.cjs && node tests/player.cjs && node tests/interface.cjs && node tests/local.cjs",
+    "start": "python -m http.server 8080 --bind 127.0.0.1 --directory dist"
+  },
+  "devDependencies": {
+    "jsdom": "26.1.0"
+  }
+}

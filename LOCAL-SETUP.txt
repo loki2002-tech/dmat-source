@@ -1,0 +1,18 @@
+dMAT Study Desk | Local Windows setup
+
+1. In the hosted site, use Setup > Download JSON if you have progress to keep.
+2. In File Explorer, right-click the downloaded ZIP, choose Extract All and
+   choose a new folder such as Documents\dmat-study-desk.
+3. In the extracted folder, open START.html. The app runs from dist\index.html.
+   Keep all folders together. You do not need Node.js or Python to study.
+4. Under Setup, restore your JSON file once to continue where you left off.
+   Restoring replaces local history. Keep your backup outside the project.
+5. Choose Learn German > Start. The 180 pronunciation recordings are bundled.
+   For a timed dMAT test, choose Practice tests > Full-length mocks.
+
+If your browser restricts local file storage, use the local server option
+in README.md. Keep opening the same path in the same browser. Moving a folder
+or changing the address may give you a separate progress store.
+
+To publish your own copy on GitHub, use the private-repository steps in README.md.
+Never put your login credentials, access tokens or personal progress files in Git.
