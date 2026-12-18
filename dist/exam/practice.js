@@ -154,6 +154,7 @@ function tests() {
       'Practice tests',
       'Original practice · Work without notes. Each Core task has a 75-second pace guide. Allow about 90 seconds per academic question.',
     ) +
+    clinicPanel() +
     '<div class="box row wrap"><div><h3>15-question diagnostic</h3><small>20 min 15 s · all four areas</small></div>' +
     btn('Start diagnostic', 'quick()', 'primary') +
     btn('Daily set · 24 min', 'daily()') +

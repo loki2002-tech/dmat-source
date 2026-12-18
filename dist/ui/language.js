@@ -10,6 +10,7 @@ function translations(lines) {
   }
 }
 translations(`
+Need a hint?|Brauchst du einen Hinweis?
 Overview|Übersicht
 Study plan|Lernplan
 Practice tests|Übungstests
@@ -509,7 +510,10 @@ function setLanguage(code) {
   locale = data.locale = code === 'de' ? 'de' : 'en'
   save()
   switchHeader()
-  if (page === 0 || page === 1 || page === 8) go(page, false)
+  const basic = document.querySelector('.courseScreen .basicNav .primary')
+  if (page === 8 && basic) basics([...basic.parentElement.children].indexOf(basic))
+  else if (page === 0 || page === 1 || page === 8 || (page === 2 && document.querySelector('.clinic')))
+    go(page, false)
   localize(document.body)
 }
 if (typeof MutationObserver !== 'undefined') {

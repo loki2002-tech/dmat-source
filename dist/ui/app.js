@@ -179,6 +179,7 @@ function home() {
     btn('Change plan', 'configure()', 'outline') +
     '</section>' +
     '<section class=practiceIndex>' +
+    clinicPanel() +
     head('Practice by section', btn('All practice tests →', 'go(2)', 'textBtn')) +
     cards('choose') +
     '</section>' +
@@ -467,8 +468,7 @@ function solution(id, a) {
       )
       .join(' / ') +
     '</p>' +
-    x.why +
-    deeper(id) +
+    explainAnswer(id, a) +
     '</div>'
   )
 }
@@ -546,6 +546,7 @@ function mark(key) {
   u[key][id] = !u[key][id]
   save()
   render()
+  if (key === 'checked') main.querySelector?.('.answer')?.scrollIntoView?.({ block: 'start' })
 }
 function render() {
   let u = data.run,
@@ -575,7 +576,7 @@ function render() {
         (lock
           ? solution(id, u.res[id])
           : !p.min
-            ? '<p class=gap>' + btn('Check answer', "mark('checked')") + '</p>'
+            ? firstStep(id) + '<p class=gap>' + btn('Check answer', "mark('checked')") + '</p>'
             : '') +
         '<div class="row gap">' +
         (i ? btn('← Back', 'move(' + (i - 1) + ')') : '<span></span>') +

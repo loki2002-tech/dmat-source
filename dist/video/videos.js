@@ -497,7 +497,11 @@ function videoLibrary() {
 }
 function loadVideoLink() {
   const hash = globalThis.location?.hash || ''
-  if (hash === '#german') go(8)
+  if (hash === '#basics') {
+    go(8)
+    basics(0)
+  } else if (hash === '#tutor') go(2)
+  else if (hash === '#german') go(8)
   else if (hash === '#videos') go(7)
   else if (/^#lesson-\d+$/.test(hash)) {
     const i = Number(hash.slice(8)) - 1

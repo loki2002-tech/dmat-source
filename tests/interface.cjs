@@ -109,6 +109,52 @@ const tick = () => new Promise((done) => setTimeout(done, 5))
   const persisted = JSON.parse(w.localStorage.getItem('desk1'))
   assert.equal(Object.keys(persisted.german.learned).length, 30)
   console.log('360 exercises, error retry, saved progress and six role-plays passed')
+  const sounds = []
+  w.Audio = class {
+    constructor(url) {
+      this.url = url
+    }
+    play() {
+      sounds.push(this)
+      return Promise.resolve()
+    }
+    pause() {
+      this.paused = true
+    }
+  }
+  for (let i = 0; i < 6; i++) {
+    w.basics(i)
+    for (const row of doc.querySelectorAll('.basicCheck')) {
+      const buttons = [...row.querySelectorAll('button')]
+      buttons.find((b) => b.getAttribute('onclick').endsWith(',1)')).click()
+      assert(row.querySelector('.wrongDE'))
+      buttons.find((b) => b.getAttribute('onclick').endsWith(',0)')).click()
+      assert(row.querySelector('.rightDE'))
+    }
+    assert(w.eval('lex.basics[' + i + ']'))
+  }
+  w.basics(1)
+  q('.wordStrip .textBtn').click()
+  assert.equal(sounds.at(-1).url, 'german/words/71.mp3')
+  sounds.at(-1).onended()
+  await new Promise((done) => setTimeout(done, 710))
+  assert.equal(sounds.at(-1).url, 'german/words/387.mp3')
+  w.openDE(0)
+  q('.hear button:nth-child(2)').click()
+  assert.equal(sounds.at(-1).url, 'german/careful/0.mp3')
+  q('.wordCards button').click()
+  assert(sounds.at(-2).paused)
+  assert.equal(sounds.at(-1).url, 'german/words/0.mp3')
+  for (let i = 0; i < 5; i++) {
+    w.go(2)
+    doc.querySelectorAll('.clinic button')[i].click()
+    assert(q('.quiz details'))
+    assert(!q('.tutor'))
+    q('button[onclick*="checked"]').click()
+    assert(q('.tutor ol li'))
+  }
+  w.eval('data.run=null')
+  console.log('Beginner feedback, slow and sequential audio controls and guided practice passed')
   w.go(0)
   q('[data-lang=de]').click()
   await tick()

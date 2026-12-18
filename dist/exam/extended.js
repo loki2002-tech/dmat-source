@@ -775,29 +775,6 @@ function deeper(id) {
       .slice(1)
       .map((p, i) => '<p>' + (i + 1) + '. ' + p + '</p>')
   }
-  if (s === 3) {
-    let a = x.opts[0],
-      idx = abc.indexOf(x.ans[0]),
-      target = a[idx]
-    rows = a.map((v, j) => {
-      if (j === idx) return ''
-      let delta = Number(v) - Number(target)
-      return (
-        '<p><b>' +
-        abc[j] +
-        ' · ' +
-        v +
-        '</b><br>' +
-        (x.feedback?.[j] ||
-          (Number.isFinite(delta)
-            ? 'This differs from the calculated value by ' +
-              Math.abs(delta) +
-              '. Check the base, sign and units in the calculation above.'
-            : 'Compare this claim with the supported conclusion “' + target + '”. ' + x.why)) +
-        '</p>'
-      )
-    })
-  }
   return rows.length
     ? '<details><summary>' +
         (s === 1

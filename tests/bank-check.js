@@ -25,7 +25,7 @@ for (let x of bank[1].concat(reserved[1].map(get))) {
   search([])
   assert.equal(count, 1)
 }
-console.log('520 unique equation solutions')
+console.log(bank[1].length + reserved[1].length, 'unique equation solutions')
 for (let x of bank[2].concat(reserved[2].map(get))) {
   let g = [...x.body.matchAll(/<b[^>]*>(.*?)<\/b>/g)].map((m) => m[1]),
     k = g.indexOf('?')

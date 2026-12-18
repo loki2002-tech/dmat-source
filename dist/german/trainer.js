@@ -9,6 +9,7 @@ const dueGerman = () =>
     .map(Number)
 let soundDE = null
 function stopDE() {
+  document.querySelectorAll?.('.speakingWord')?.forEach?.((el) => el.classList.remove('speakingWord'))
   if (soundDE) {
     soundDE.pause()
     soundDE = null
@@ -16,8 +17,8 @@ function stopDE() {
 }
 function listenDE(id, slow = false) {
   stopDE()
-  const sound = (soundDE = new Audio('german/audio/' + id + '.mp3'))
-  sound.playbackRate = slow ? 0.75 : 1
+  const sound = (soundDE = new Audio((slow ? 'german/careful/' : 'german/audio/') + id + '.mp3'))
+  sound.playbackRate = 1
   sound.play().catch(() => {
     if (soundDE !== sound) return
     const el = document.getElementById('soundHelp')
@@ -32,7 +33,7 @@ function audioDE(id) {
   return (
     '<div class="hear">' +
     btn('▶ ' + bi('Listen', 'Anhören'), 'listenDE(' + id + ')', 'primary') +
-    btn('0.75× ' + bi('Slow', 'Langsam'), 'listenDE(' + id + ',true)') +
+    btn('▷ ' + bi('Slow & clear', 'Langsam und deutlich'), 'listenDE(' + id + ',true)') +
     '</div>'
   )
 }
@@ -63,6 +64,7 @@ function learnPage() {
     ' ' +
     bi('day streak', 'Tage in Folge') +
     '</span></div>' +
+    beginnerPanel() +
     '<section class=gstart><div class=cap>' +
     bi('Everyday German', 'Deutsch im Alltag') +
     '　/　' +
@@ -206,6 +208,7 @@ function openDE(i) {
             w.en +
             '</div>' +
             audioDE(w.id) +
+            wordStrip(w.de) +
             '</div>',
         )
         .join('') +
@@ -376,6 +379,7 @@ function renderDE(top = true) {
     w.en +
     '</p>' +
     audioDE(id) +
+    wordStrip(w.de) +
     '<p class=muted>' +
     germanUnits[Math.floor(id / 6)].tip +
     '</p></div>' +

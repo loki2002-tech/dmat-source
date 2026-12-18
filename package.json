@@ -1,6 +1,6 @@
 {
   "name": "dmat-study-desk",
-  "version": "5.0.0",
+  "version": "6.0.0",
   "private": true,
   "scripts": {
     "test": "node tests/verify.cjs && node tests/player.cjs && node tests/interface.cjs && node tests/local.cjs",

@@ -12,6 +12,9 @@ const source = [
   'german/course',
   'german/trainer',
   'german/scenes',
+  'exam/tutor',
+  'exam/clinic',
+  'german/foundations',
   'exam/practice',
 ].map((s) => fs.readFileSync('dist/' + s + '.js', 'utf8'))
 let read = (s) => fs.readFileSync('tests/' + s, 'utf8')
@@ -31,7 +34,13 @@ for (let previous of [false, true]) {
     )
   else
     vm.runInContext(
-      read('bank-check.js') + '\n' + read('flows.js') + '\n' + read('upgrades.js'),
+      read('bank-check.js') +
+        '\n' +
+        read('flows.js') +
+        '\n' +
+        read('upgrades.js') +
+        '\n' +
+        read('coaching.js'),
       context,
     )
 }

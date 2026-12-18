@@ -2,6 +2,12 @@
 
 Open **START.html** after extracting the entire ZIP. This is a buildless, independent study website. No installation or API key is needed to learn.
 
+## Guided study
+
+Open Practice tests (#tutor) and try Equation basics. Choose Check answer to see a diagram, the calculation and a common mistake. Timed sessions keep solutions hidden until review. New exercises are independent practice questions. The new material is in dist/exam/clinic.js and explanations are in dist/exam/tutor.js.
+
+Open Learn German (#basics) for six beginner lessons and checks. Select a word, repeat it, then play Word by word. In the main course, use Slow & clear before Listen. English sound cues are approximate. Word meanings give the role in a phrase or a common meaning. Use the full sentence translation for idioms. Audio uses the same synthetic speaker at two speaking rates. Mastery checks are for practice.
+
 ## Project map
 
 | Location | Purpose |
@@ -45,7 +51,7 @@ Run `npm ci` and `npm test` with Node.js 20 or newer for the full suite. jsdom r
 
 The course is supplementary practice, not a CEFR assessment. Complete a lesson with at least 80% accuracy. Wrong responses add review prompts. Practise 12 correct answers per day. Use the Goethe-Institut and DW resources for longer texts, spontaneous conversation and external level checks. The exam questions stay in English. The German interface switch changes navigation and guidance. English translations in the language course remain visible to support beginners.
 
-The recorded phrases use the German Piper Thorsten medium synthetic voice (CC0 dataset, https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/medium). Each audio file corresponds to one zero-based phrase ID in course.js. Audio files are included. The voice model and third-party runtime are not required for playback. The library photograph is from https://images.unsplash.com/photo-1523240795612-9a054b0db644 and the Arimo font licence is in dist/assets. The original Berlin illustration is a local SVG.
+The recorded phrases use the German Piper Thorsten medium synthetic voice (CC0 dataset, https://huggingface.co/rhasspy/piper-voices/tree/main/de/de_DE/thorsten/medium). The audio and careful folders use the 180 zero-based phrase IDs in course.js. The words folder uses the 424 IDs in foundations.js. Audio files are included. The voice model and third-party runtime are not required for playback. The library photograph is from https://images.unsplash.com/photo-1523240795612-9a054b0db644 and the Arimo font licence is in dist/assets. The original Berlin illustration is a local SVG.
 
 ## Open the downloaded study desk
 

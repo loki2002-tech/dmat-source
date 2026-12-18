@@ -1,0 +1,210 @@
+.clinic {
+  border-top: 4px solid var(--wine);
+  margin: 20px 0;
+  background: linear-gradient(110deg, #fff, #f2f6fb);
+}
+.clinic h2,
+.tutor h3 {
+  margin: 10px 0;
+}
+.clinic .row,
+.basicNav,
+.wordCards {
+  display: flex;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.basicNav {
+  margin: 16px 0 24px;
+}
+.answer {
+  scroll-margin: 22px;
+  overflow-wrap: anywhere;
+}
+.answer .tutor {
+  color: var(--ink);
+  font-weight: 400;
+  background: white;
+  padding: clamp(13px, 3vw, 28px);
+  margin-top: 14px;
+  text-align: left;
+  border: 1px solid var(--line);
+}
+.tutor li {
+  padding: 5px 0 6px 6px;
+  line-height: 1.55;
+}
+.tutor li::marker {
+  font-weight: bold;
+  color: var(--blue);
+}
+.takeaway {
+  background: #fff5e1;
+  border-left: 3px solid #cb8508;
+  padding: 12px;
+}
+.numberPath,
+.tuParts,
+.tuBars,
+.route {
+  margin: 15px 0;
+  padding: 16px;
+  background: #f1f6fc;
+  border: 1px solid #e1e8f1;
+  font-variant-numeric: tabular-nums;
+}
+.numberPath,
+.tuParts section {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+}
+.numberPath span {
+  padding: 9px;
+  background: white;
+  color: var(--blue);
+  border-bottom: 3px solid var(--blue);
+  font-weight: bold;
+}
+.numberPath span:last-child {
+  color: var(--wine);
+  border-color: var(--wine);
+}
+.numberPath i {
+  font-style: normal;
+}
+.tutor figcaption {
+  font-size: 15px;
+  font-weight: bold;
+  margin: 6px 0 13px;
+}
+.tuBars > div {
+  display: grid;
+  grid-template-columns: minmax(68px, 27%) 1fr auto;
+  align-items: center;
+  gap: 10px;
+  margin: 7px 0;
+}
+.tuBars i,
+.tuParts i,
+.tuParts span:before {
+  display: block;
+  background: #1056a0;
+  height: 16px;
+}
+.tuParts > div {
+  display: flex;
+  gap: 2px;
+  margin: 10px 0;
+}
+.tuParts i {
+  height: 27px;
+}
+.tuParts section {
+  font-size: 15px;
+}
+.tuParts span:before {
+  content: '';
+  display: inline-block;
+  margin-right: 6px;
+  width: 11px;
+  height: 11px;
+}
+.tuParts i:nth-child(2),
+.tuParts span:nth-child(2):before,
+.tuBars > div:nth-of-type(even) i {
+  background: var(--wine);
+}
+.tuParts i:nth-child(3),
+.tuParts span:nth-child(3):before {
+  background: #007a70;
+}
+.tuParts i:nth-child(4),
+.tuParts span:nth-child(4):before {
+  background: #bc7114;
+}
+.route {
+  text-align: center;
+}
+.answer .route svg {
+  width: 100%;
+  max-width: 440px;
+  height: auto;
+}
+.wordStrip {
+  width: 100%;
+  flex: 1 0 100%;
+  margin: 10px 0 0;
+  min-width: 0;
+}
+.wordCards button {
+  min-width: 90px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  white-space: normal;
+  display: grid;
+  gap: 3px;
+  align-content: start;
+  text-align: left;
+  background: #f1f6fc;
+  border: 1px solid #d1deed;
+  color: var(--blue);
+  padding: 10px 13px;
+}
+.wordCards span {
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--ink);
+}
+.wordCards small {
+  font-size: 14px;
+  color: #8e0056;
+  font-weight: 600;
+}
+.wordCards button:hover,
+.wordCards .speakingWord {
+  background: #fff0f6;
+  box-shadow: inset 0 -3px var(--wine);
+  border-color: var(--wine);
+}
+.beginner p {
+  margin: 8px 0;
+}
+.basicCheck button {
+  margin: 4px;
+}
+.basicCheck .rightDE {
+  background: #d8f5e7;
+  color: #105439;
+  border-color: #21744f;
+}
+.basicCheck .wrongDE {
+  background: #ffecef;
+  color: #82152b;
+  border-color: #b13445;
+}
+@media (max-width: 560px) {
+  .numberPath {
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+  .numberPath i {
+    transform: rotate(90deg);
+  }
+  .wordCards button {
+    flex: 1 1 110px;
+  }
+  .clinic button,
+  .basicNav button {
+    width: 100%;
+    text-align: left;
+  }
+  .tuParts,
+  .tuBars,
+  .route {
+    padding: 9px;
+  }
+}
